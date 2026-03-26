@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Content Playbook by Kleo</title>
+
+  <!-- RightMessage -->
+<script type="text/javascript"> 
+(function(p, a, n, d, o, b, c) {
+  window.RM = window.RM || [];
+  o = n.createElement('script'); o.type = 'text/javascript'; o.async = true; o.src = 'https://t.rightmessage.com/'+p+'.js';
+  b = n.getElementsByTagName('script')[0]; d = function(h, u, i, s) { var c = n.createElement('style'); c.id = 'rmcloak'+i;
+      c.type = 'text/css'; c.appendChild(n.createTextNode('.rmcloak'+h+'{visibility:hidden}.rmcloak'+u+'{display:none}'+s));
+      b.parentNode.insertBefore(c, b); return c; }; c = d('', '-hidden', '', '[data-rm-if],[data-rm-else-if],[data-rm-else]{display:none}'); d('-stay-invisible', '-stay-hidden', '-stay', '');
+  setTimeout(o.onerror = function() { c.parentNode && c.parentNode.removeChild(c); }, a); b.parentNode.insertBefore(o, b);
+})('471959352', 20000, document);
+</script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #0d1117;
+      --card-bg: rgba(255,255,255,0.04);
+      --card-border: rgba(255,255,255,0.08);
+      --divider: rgba(255,255,255,0.08);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255,255,255,0.6);
+      --text-muted: rgba(255,255,255,0.35);
+      --accent-blue: #157dff;
+      --accent-green: #10b981;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Radial glow effects */
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-1 {
+      width: 600px; height: 600px;
+      top: -200px; right: -100px;
+      background: radial-gradient(circle, rgba(21,125,255,0.18) 0%, transparent 70%);
+    }
+    .glow-2 {
+      width: 500px; height: 500px;
+      bottom: -150px; left: -100px;
+      background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
+    }
+
+    /* Page layout */
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      padding: 28px 48px;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 60px;
+    }
+
+    /* The card container */
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Left column — copy */
+    .copy-col {
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--divider);
+      min-height: 420px;
+    }
+
+    /* Success badge */
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #34d399;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      width: fit-content;
+      letter-spacing: 0.01em;
+    }
+
+    .success-badge .check-icon {
+      width: 16px;
+      height: 16px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .success-badge .check-icon svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    /* Headline */
+    .headline {
+      font-size: clamp(26px, 3.5vw, 36px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .headline .highlight {
+      color: var(--accent-blue);
+    }
+
+    /* Subheadline */
+    .subheadline {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: var(--divider);
+      margin-bottom: 28px;
+    }
+
+    /* Body copy */
+    .body-copy {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .body-copy strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Timer / quick note */
+    .quick-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 24px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--divider);
+      border-radius: 10px;
+    }
+
+    .quick-note svg {
+      flex-shrink: 0;
+      color: var(--accent-blue);
+    }
+
+    /* Right column — survey widget */
+    .survey-col {
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: rgba(255,255,255,0.02);
+      min-height: 420px;
+    }
+
+    .rm-area-segmentation-survey-widget-newsletter {
+      width: 100%;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px 24px 32px;
+      font-size: 13px;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer a:hover {
+      color: var(--text-secondary);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .header {
+        padding: 16px 20px;
+      }
+
+      .main {
+        padding: 24px 16px 48px;
+        align-items: flex-start;
+      }
+
+      .card {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+      }
+
+      .copy-col {
+        padding: 36px 28px 28px;
+        border-right: none;
+        border-bottom: 1px solid var(--divider);
+      }
+
+      .survey-col {
+        padding: 28px 28px 36px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .copy-col {
+        padding: 28px 20px 24px;
+      }
+
+      .survey-col {
+        padding: 24px 20px 28px;
+      }
+
+      .headline {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <a href="https://kleo.so" class="logo" aria-label="Kleo" style="display:inline-flex;align-items:center;text-decoration:none;">
+        <!-- Kleo logo inlined — white wordmark version for dark backgrounds -->
+        <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="107" height="32" viewBox="0 0 107 32" fill="none" style="height:32px;width:auto">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M31.9561 8.00001C31.9561 3.58384 28.3763 0 23.967 0H7.98907C3.57974 0 0 3.58384 0 8.00001V24C0 28.4142 3.57974 32 7.98907 32H23.967C28.3763 32 31.9561 28.4142 31.9561 24V8.00001Z" fill="#157DFF"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M14.2876 16.0003L24.7614 5.51123V26.4874L14.2876 16.0003V16.0003ZM14.2876 5.54648V26.4522C8.84521 26.0821 4.54559 21.5445 4.54559 16.0004C4.54559 10.4562 8.84521 5.9186 14.2876 5.54649V5.54648Z" fill="#FFFFFF"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M45.0016 4.67657V16.1703L53.8459 4.67657H60.2935L50.7402 16.9478L61.5424 29.1838H53.8797L45.0016 18.9414V29.1838H39.2291V4.67664H45.0016V4.67657ZM67.2809 4.67578V29.1838H61.7111V4.67578H67.2809ZM86.8937 21.5108H74.3363C74.8763 24.4856 77.6106 25.0614 79.8049 25.0614C81.5601 25.0614 83.7883 24.654 85.4422 23.8766V28.5414C84.0582 29.1172 81.8979 29.6244 78.7922 29.6244C73.2224 29.6244 68.834 26.0406 68.834 19.9892C68.834 14.1767 72.9523 10.4577 78.2182 10.4577C84.2608 10.4577 87.2651 15.0207 86.8937 21.5108ZM78.0158 14.6487C76.3617 14.6487 74.5726 15.3928 74.3025 18.1307H81.459C81.459 15.7316 79.9062 14.6487 78.0158 14.6487ZM97.2913 10.4577C102.321 10.4577 106.911 13.4325 106.911 20.0244C106.911 26.6163 102.321 29.6244 97.2913 29.6244C92.2613 29.6244 87.6702 26.6163 87.6702 20.0244C87.6702 13.4325 92.2613 10.4577 97.2913 10.4577ZM97.2913 14.7838C95.097 14.7838 93.3408 16.137 93.3408 20.0244C93.3408 23.8433 95.0286 25.2964 97.2913 25.2964C99.5521 25.2964 101.24 23.8433 101.24 20.0244C101.24 16.137 99.4857 14.7838 97.2913 14.7838Z" fill="#FFFFFF"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="card">
+
+        <!-- Left: Copy -->
+        <div class="copy-col">
+
+          <div class="success-badge">
+            <span class="check-icon">
+              <svg viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 5.5L4 7.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            You're in!
+          </div>
+
+          <h1 class="headline">
+            Amazing!<br />
+            <span class="highlight">Welcome in.</span>
+          </h1>
+
+          <p class="subheadline">
+            The Content Playbook by Kleo newsletter will hit your inbox this Sunday. Keep an eye out.
+          </p>
+
+          <div class="divider"></div>
+
+          <p class="body-copy">
+            <strong>In the meantime…</strong>
+          </p>
+
+          <p class="body-copy" style="margin-top: 8px;">
+            Would you mind answering these <strong>7 quick questions?</strong>
+          </p>
+
+          <p class="body-copy" style="margin-top: 8px;">
+            This ensures the content you receive is <strong>highly relevant</strong> to where you are right now.
+          </p>
+
+          <div class="quick-note">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 5V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="8" cy="11" r="0.75" fill="currentColor"/>
+            </svg>
+            Takes less than 60 seconds
+          </div>
+
+        </div>
+
+        <!-- Right: Survey Widget -->
+        <div class="survey-col">
+          <div class="rm-area-segmentation-survey-widget-newsletter"></div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a href="https://kleo.so/privacy" target="_blank" rel="noopener">Privacy Policy</a>
+    </footer>
+
+  </div>
+
+</body>
+</html>
